@@ -1,0 +1,38 @@
+# Изменение только части сети: по ID сосуда, по виду (артерии/вены) и по названию.
+# ID в этой модели обозначает область тела: 521 - артерии правой ноги, 511 - левой и т.д.
+#   python -m cvssgen vessels --id 521
+name: local_by_id
+seed: 3
+
+sampling:
+  method: random
+  n: 10
+
+variations:
+  - name: legs_area
+    parameter: area
+    where: {id: [511, 521]}               # артерии обеих ног
+    multiplier: {distribution: lognormal, median: 1.0, sigma: 0.05, min: 0.85, max: 1.15}
+
+  - name: arteries_compliance
+    parameter: compliance
+    where: {kind: artery}                 # все артерии
+    multiplier: {distribution: uniform, low: 0.85, high: 1.15}
+
+  - name: aorta_length
+    parameter: Leng
+    where: {name: aort}                   # все сосуды, в названии которых есть "aort"
+    multiplier: {distribution: choice, values: [0.95, 1.0, 1.05]}
+
+  - name: pmax_sometimes
+    parameter: [PMin, PMax]               # один множитель сразу на два параметра
+    where: {vessels: ["26-30", 89, 91]}   # номера и диапазоны номеров
+    apply_probability: 0.5                # у половины моделей не меняется (множитель 1)
+    multiplier: {distribution: uniform, low: 0.95, high: 1.05}
+
+measure:
+  vessels: [1, 26, 89]
+
+simulation:
+  duration: 40
+  record_from: 30

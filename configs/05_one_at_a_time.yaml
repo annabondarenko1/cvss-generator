@@ -1,0 +1,21 @@
+# Чувствительность: каждый параметр меняется отдельно, остальные остаются 1.
+# 3 параметра x 4 значения + база = 13 моделей (как pilot/from_10000).
+name: one_at_a_time
+seed: 1
+
+sampling:
+  method: one_at_a_time
+  include_base: true
+
+variations:
+  - {name: leng,       parameter: Leng,       values: [0.90, 0.95, 1.05, 1.10]}
+  - {name: area,       parameter: area,       values: [0.90, 0.95, 1.05, 1.10]}
+  - {name: compliance, parameter: compliance, values: [0.90, 0.95, 1.05, 1.10]}
+
+measure:
+  vessels: [1, 7, 16, 26, 168, 1831]
+  point: middle
+
+simulation:
+  duration: 60
+  record_from: 50

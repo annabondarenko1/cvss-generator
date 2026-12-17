@@ -1,0 +1,5 @@
+*.mdl binary
+*.exe binary
+*.for -text
+*.FOR -text
+*.F -text

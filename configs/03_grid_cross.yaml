@@ -1,0 +1,28 @@
+# Полная сетка (cross grid): все сочетания значений. 3 x 3 x 3 = 27 моделей.
+name: grid_leng_area_compliance
+seed: 1
+
+sampling:
+  method: grid
+  include_base: false     # сочетание (1, 1, 1) уже есть в сетке
+
+variations:
+  - name: leng
+    parameter: Leng
+    values: [0.9, 1.0, 1.1]
+
+  - name: area
+    parameter: area       # SInit, SMin, SMax вместе
+    range: {low: 0.9, high: 1.1, num: 3}   # то же, что values: [0.9, 1.0, 1.1]
+
+  - name: compliance
+    parameter: compliance # растяжимость: SMax - SMin вокруг SInit
+    values: [0.9, 1.0, 1.1]
+
+measure:
+  vessels: [1, 26, 91]    # дуга аорты, правая и левая бедренные
+  point: middle
+
+simulation:
+  duration: 40
+  record_from: 30

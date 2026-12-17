@@ -1,0 +1,19 @@
+# Быстрая проверка, что всё работает: 3 модели по 2 секунды (около минуты).
+#   python -m cvssgen run configs/01_quick_test.yaml
+name: quick_test
+seed: 1
+
+sampling:
+  method: grid            # полная сетка значений
+  include_base: true      # добавить модель без изменений (id 0)
+
+variations:
+  - parameter: Leng       # длина всех сосудов
+    values: [0.9, 1.1]
+
+measure:
+  vessels: [1, 26]        # дуга аорты и правая бедренная артерия
+
+simulation:
+  duration: 2             # секунд после сохранённого состояния
+  dt: 0.02

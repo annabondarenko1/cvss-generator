@@ -1,0 +1,19 @@
+# Множители из своей таблицы (например, сделанной в Excel или другим скриптом).
+# В CSV столбцы называются как name вариаций; можно добавить столбец group.
+name: from_table
+seed: 1
+
+sampling:
+  method: table
+  table: configs/08_table.csv
+
+variations:
+  - {name: leng, parameter: Leng}
+  - {name: area, parameter: area}
+
+measure:
+  vessels: [1, 26]
+
+simulation:
+  duration: 40
+  record_from: 30

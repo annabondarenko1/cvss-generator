@@ -1,0 +1,39 @@
+# Две группы: без сужения и с сужением правой бедренной артерии.
+# Общие вариации (variations) есть у всех, у группы stenosis добавлено сужение.
+# Сосуды выбираются по номеру; найти номер: python -m cvssgen vessels --find "femoralis dextra"
+name: stenosis_groups
+seed: 7
+
+sampling:
+  method: lhs
+  test_fraction: 0.25
+
+variations:                      # у всех моделей
+  - name: leng
+    parameter: Leng
+    multiplier: {distribution: uniform, low: 0.9, high: 1.1}
+  - name: area
+    parameter: area
+    multiplier: {distribution: uniform, low: 0.9, high: 1.1}
+
+groups:
+  - name: healthy
+    n: 20
+
+  - name: stenosis
+    n: 20
+    variations:
+      - name: stenosis_right_femoral
+        parameter: diameter      # площадь умножается на квадрат множителя
+        where:
+          vessels: [26]          # правая бедренная артерия, сегмент 1
+        # оставшийся диаметр 0.15-0.5, то есть сужение на 50-85 %
+        multiplier: {distribution: uniform, low: 0.15, high: 0.5}
+
+measure:
+  vessels: [1, 26, 28, 89]       # аорта; правая бедренная (2 сегмента); левая бедренная
+  point: [start, middle, end]    # три точки на каждом сосуде
+
+simulation:
+  duration: 40
+  record_from: 30

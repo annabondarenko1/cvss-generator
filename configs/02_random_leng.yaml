@@ -1,0 +1,30 @@
+# Случайная выборка: длина всех сосудов из равномерного распределения 0.9-1.1.
+# Так же устроен старый leng_10.yaml (generator.py), только модели ещё и считаются.
+name: random_leng
+seed: 42
+
+sampling:
+  method: random          # каждый множитель независимо из своего распределения
+  n: 20                   # число моделей
+  include_base: true
+  test_fraction: 0.25     # четверть моделей заранее помечается role = test
+
+variations:
+  - name: leng
+    parameter: Leng
+    where: all            # все сосуды (по умолчанию)
+    multiplier:
+      distribution: uniform
+      low: 0.90
+      high: 1.10
+
+measure:
+  vessels: [1, 7, 16, 26] # дуга аорты, левая сонная, правая почечная, правая бедренная
+  point: middle
+
+simulation:
+  start: continue         # продолжить сохранённое рабочее состояние t = 10000
+  duration: 40            # секунд модельного времени
+  dt: 0.02
+  record_from: 30         # сигналы сохраняются за 30-40 с, первые 30 с модель привыкает
+  workers: 4

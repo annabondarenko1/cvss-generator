@@ -1,0 +1,32 @@
+# Популяция латинским гиперкубом: как pilot/population_60 (60 моделей, три параметра +-10 %).
+# Гиперкуб равномерно покрывает диапазон каждого параметра даже при небольшом n.
+name: population_lhs
+seed: 20261217
+
+sampling:
+  method: lhs
+  n: 60
+  test_fraction: 0.25
+
+variations:
+  - name: leng
+    parameter: Leng
+    multiplier: {distribution: uniform, low: 0.9, high: 1.1}
+
+  - name: area
+    parameter: area
+    multiplier: {distribution: uniform, low: 0.9, high: 1.1}
+
+  - name: compliance
+    parameter: compliance
+    # нормальное распределение, обрезанное до 0.8-1.2
+    multiplier: {distribution: normal, mean: 1.0, sd: 0.07, min: 0.8, max: 1.2}
+
+measure:
+  vessels: [1, 26, 168]   # дуга аорты, правая бедренная, правая плечевая
+  point: middle
+
+simulation:
+  duration: 40
+  record_from: 30
+  workers: 6
